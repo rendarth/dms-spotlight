@@ -41,7 +41,7 @@ ArtifactCard {
             Layout.fillWidth: true
             text: parent.parent.modelData === "cpu" ? parent.parent.metric.percent.toFixed(1) + "%"
               : dashboardCard.bytes(parent.parent.metric.used)
-            font.pixelSize: 34
+            font.pixelSize: Math.round(Style.font.displayLarge * 1.2)
             font.weight: Font.Light
           }
           ArtifactText {

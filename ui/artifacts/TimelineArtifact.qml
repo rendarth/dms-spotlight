@@ -45,7 +45,7 @@ ArtifactCard {
             visible: event.modelData.status === "done"
             text: "✓"
             color: "#19283d"
-            font.pixelSize: 10
+            font.pixelSize: Style.font.caption
           }
         }
 

@@ -80,7 +80,7 @@ Rectangle {
         text: weather.iconFor(weather.primaryDay.summary)
         color: "#d7efff"
         font.family: "sans-serif"
-        font.pixelSize: 44
+        font.pixelSize: Math.round(Style.font.displayLarge * 1.55)
       }
     }
 
@@ -95,7 +95,7 @@ Rectangle {
             : weather.hasNumber(weather.primaryDay.highC) ? weather.primaryDay.highC : weather.primaryDay.lowC)
         color: "#ffffff"
         font.family: "sans-serif"
-        font.pixelSize: 58
+        font.pixelSize: Math.round(Style.font.displayLarge * 2.0)
         font.weight: Font.Light
       }
 

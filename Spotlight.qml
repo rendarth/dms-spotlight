@@ -382,7 +382,7 @@ Item {
   // Use the settings draft so the card previews changes during a queued write.
   readonly property color glassBackground: Util.alpha(Commons.Color.menu.background, settingsPanel.draft.cardOpacity)
   readonly property color glassBorder: Util.alpha(Commons.Color.foreground, 0.09)
-  readonly property color glassSheen: Util.alpha("#ffffff", 0.07)
+  readonly property color glassSheen: Util.alpha(Commons.Color.foreground, 0.07)
   readonly property color scrim: Util.alpha(Commons.Color.menu.scrim, 0.25)
   readonly property color selectedBackground: Util.alpha(Commons.Color.foreground, 0.12)
   readonly property color selectedText: Commons.Color.menu.selectedText

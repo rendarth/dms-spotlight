@@ -40,7 +40,7 @@ ArtifactCard {
     spacing: 10
     ArtifactText {
       text: ChartMath.format(chartCard.artifact.series[0].values[chartCard.headlineIndex])
-      font.pixelSize: 42
+      font.pixelSize: Math.round(Style.font.displayLarge * 1.5)
       font.weight: Font.Light
       color: "#ffffff"
     }
@@ -180,7 +180,7 @@ ArtifactCard {
         Layout.alignment: Qt.AlignHCenter
         text: chartCard.selected < 0 ? chartCard.valueText(chartCard.total)
           : chartCard.valueText(chartCard.artifact.series[0].values[chartCard.selected])
-        font.pixelSize: 34
+        font.pixelSize: Math.round(Style.font.displayLarge * 1.2)
         font.weight: Font.Light
       }
       ArtifactText {

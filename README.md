@@ -8,7 +8,34 @@ A Raycast-style command palette for [Dux Modular Shell (DMS)](https://github.com
 
 - DMS `>= 2.1.0`
 - `python3` (for the local search helper)
+- Optional: `curl` (for AI gallery image previews) and an AI CLI (`claude`, `codex`, or `gemini`) for the opt-in Ask AI panel
 - Works across Wayland compositors supported by DMS (Niri, Hyprland, MangoWM, Sway, labwc, Miracle WM)
+
+## Installation & Removal
+
+Install via the DMS Plugin Registry / Settings → Plugins, or manually:
+
+```bash
+git clone https://github.com/rendarth/dms-spotlight ~/.config/dms/plugins/dmsSpotlight
+dms restart
+```
+
+To remove:
+
+```bash
+rm -rf ~/.config/dms/plugins/dmsSpotlight ~/.local/state/dms/plugins/dmsSpotlight ~/.cache/dms/plugins/dmsSpotlight
+dms restart
+```
+
+## Network & Storage
+
+- **Config:** `~/.config/dms/plugins/dmsSpotlight/spotlight.json`
+- **State & usage frecency:** `~/.local/state/dms/plugins/dmsSpotlight/`
+- **Cache:** `~/.cache/dms/plugins/dmsSpotlight/`
+- **Optional network calls (triggered only on user query):**
+  - Currency conversion rates via `api.frankfurter.dev`
+  - Web search autosuggestions via Google or Kagi (configurable)
+  - Static map previews via `mapmap.ai` and image fetches via `curl` when using the opt-in AI panel artifacts
 
 ## Usage
 

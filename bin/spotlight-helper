@@ -1488,7 +1488,7 @@ def ai_catalogs():
 
 def cmd_read_settings():
     try:
-        fd = walk([".config", "omarchy"])
+        fd = walk([".config", "dms", "plugins", "dmsSpotlight"])
     except FileNotFoundError:
         emit({"settings": normalize_settings({}), "aiModels": ai_catalogs()})
         return
@@ -1510,23 +1510,23 @@ def cmd_read_settings():
 def cmd_ensure_settings():
     settings = normalize_settings({})
     payload = (json.dumps(settings, indent=2) + "\n").encode("utf-8")
-    fd = walk([".config", "omarchy"], create=True)
+    fd = walk([".config", "dms", "plugins", "dmsSpotlight"], create=True)
     try:
         write_new(fd, "spotlight.json", payload)
     finally:
         os.close(fd)
-    emit({"path": os.path.join(os.environ["HOME"], ".config", "omarchy", "spotlight.json")})
+    emit({"path": os.path.join(os.environ["HOME"], ".config", "dms", "plugins", "dmsSpotlight", "spotlight.json")})
 
 
 def cmd_ensure_data():
-    fd = walk([".local", "state", "omarchy"], create=True)
+    fd = walk([".local", "state", "dms", "plugins", "dmsSpotlight"], create=True)
     os.close(fd)
-    emit({"path": os.path.join(os.environ["HOME"], ".local", "state", "omarchy")})
+    emit({"path": os.path.join(os.environ["HOME"], ".local", "state", "dms", "plugins", "dmsSpotlight")})
 
 
 def cmd_reset_usage():
     try:
-        fd = walk([".local", "state", "omarchy"])
+        fd = walk([".local", "state", "dms", "plugins", "dmsSpotlight"])
     except FileNotFoundError:
         emit({"reset": True})
         return
@@ -1661,7 +1661,7 @@ def cmd_summon_plugin(argv):
 
 
 def cmd_read_usage():
-    fd = walk([".local", "state", "omarchy"], create=True)
+    fd = walk([".local", "state", "dms", "plugins", "dmsSpotlight"], create=True)
     try:
         raw = read_file(fd, "spotlight-usage.json", USAGE_BYTES)
         try:
@@ -1690,7 +1690,7 @@ def cmd_write_usage():
     usage = normalize_usage(parsed)
     payload = json.dumps(usage, separators=(",", ":")).encode("utf-8")
 
-    fd = walk([".local", "state", "omarchy"], create=True)
+    fd = walk([".local", "state", "dms", "plugins", "dmsSpotlight"], create=True)
     try:
         lock = lock_at(fd, ".spotlight-usage.lock")
         try:
@@ -1704,7 +1704,7 @@ def cmd_write_usage():
 
 def _clipboard_entries():
     try:
-        fd = walk([".local", "state", "omarchy"])
+        fd = walk([".local", "state", "dms", "plugins", "dmsSpotlight"])
     except FileNotFoundError:
         return []
     try:
@@ -1883,7 +1883,7 @@ def _probe_battery_percent():
     is the layout entry rather than a flag file or a command."""
     # cmd_toggle_states turns a Denied or an OSError here into "unknown", which
     # is the right answer for a home or a config this helper cannot read.
-    fd = walk([".config", "omarchy"])
+    fd = walk([".config", "dms", "plugins", "dmsSpotlight"])
     try:
         parsed = read_json(fd, "shell.json", SETTINGS_BYTES, None)
     finally:
@@ -2036,7 +2036,7 @@ def currency_record(value, now, base=None, quote=None):
 
 
 def _currency_cache_dir(create=False):
-    return walk([".cache", "omarchy"], create=create)
+    return walk([".cache", "dms", "plugins", "dmsSpotlight"], create=create)
 
 
 def _currency_cache_read(fd, now):
@@ -3131,7 +3131,7 @@ def cmd_write_settings():
         patch = None
     if not isinstance(patch, dict):
         raise Denied("settings patch is not a JSON object")
-    fd = walk([".config", "omarchy"], create=True)
+    fd = walk([".config", "dms", "plugins", "dmsSpotlight"], create=True)
     try:
         raw = read_file(fd, "spotlight.json", SETTINGS_BYTES)
         try:
@@ -4058,7 +4058,7 @@ def emit_ai_result(result):
 
 
 def gallery_cache():
-    return walk([".cache", "omarchy-spotlight", "gallery"], create=True)
+    return walk([".cache", "dms", "plugins", "dmsSpotlight", "gallery"], create=True)
 
 
 def local_gallery(card, deadline=None):
